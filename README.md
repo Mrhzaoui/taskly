@@ -45,7 +45,7 @@ Taskly/
 2. **Access the application**
    - Frontend: http://localhost:3000
    - API: http://localhost:8080
-   - Database: localhost:1433 (sa/YourStrong@Passw0rd)
+   - Database: localhost:1433 (sa/d7V!sY4#kN@2rQw9)
 
 ### Testing
 
@@ -106,7 +106,7 @@ docker build -f docker/Dockerfile.migrate -t taskly-migrate ./Taskly-Api
 docker run --rm --network taskly_taskly-network taskly-migrate
 
 # Access database
-docker exec -it taskly-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P YourStrong@Passw0rd -C
+docker exec -it taskly-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P d7V!sY4#kN@2rQw9 -C
 ```
 
 ##  Configuration
@@ -117,7 +117,7 @@ Create `.env` file (automatically created by setup script):
 
 ```env
 # Database Configuration
-MSSQL_SA_PASSWORD=YourStrong@Passw0rd
+MSSQL_SA_PASSWORD=d7V!sY4#kN@2rQw9
 MSSQL_PID=Express
 
 # API Configuration
@@ -134,7 +134,7 @@ VITE_API_URL=http://localhost:8080
 ### SQL Server
 - Image: `mcr.microsoft.com/mssql/server:2022-latest`
 - Port: 1433
-- Credentials: sa/YourStrong@Passw0rd
+- Credentials: sa/d7V!sY4#kN@2rQw9
 
 ### API (.NET 9)
 - Optimized ASP.NET Core runtime
@@ -158,7 +158,7 @@ VITE_API_URL=http://localhost:8080
 2. **Database connection issues**
    ```bash
    # Check SQL Server health
-   docker exec taskly-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P YourStrong@Passw0rd -C -Q "SELECT 1"
+   docker exec taskly-sqlserver /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P d7V!sY4#kN@2rQw9 -C -Q "SELECT 1"
    ```
 
 3. **Permission issues**
