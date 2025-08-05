@@ -1,0 +1,29 @@
+# Test runner stage
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS test
+
+WORKDIR /src
+
+# Copy solution file first
+COPY Taskly.sln ./
+
+# Copy all project files for dependency resolution
+COPY src/Taskly.Domain/Taskly.Domain.csproj src/Taskly.Domain/
+COPY src/Taskly.Application/Taskly.Application.csproj src/Taskly.Application/
+COPY src/Taskly.Infrastructure/Taskly.Infrastructure.csproj src/Taskly.Infrastructure/
+COPY src/Taskly.Api/Taskly.Api.csproj src/Taskly.Api/
+COPY tests/Taskly.Domain.UnitTests/Taskly.Domain.UnitTests.csproj tests/Taskly.Domain.UnitTests/
+COPY tests/Taskly.Application.UnitTests/Taskly.Application.UnitTests.csproj tests/Taskly.Application.UnitTests/
+COPY tests/Taskly.Api.IntegrationTests/Taskly.Api.IntegrationTests.csproj tests/Taskly.Api.IntegrationTests/
+
+# Restore all dependencies including test projects
+RUN dotnet restore
+
+# Copy all source code
+COPY src/ src/
+COPY tests/ tests/
+
+# Ensure we're in the correct directory
+WORKDIR /src
+
+# Run tests by default
+CMD ["dotnet", "test", "--logger", "console", "--verbosity", "normal", "--no-restore"]

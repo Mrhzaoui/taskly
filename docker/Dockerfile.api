@@ -1,0 +1,29 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+# files and restore dependencies
+COPY ["src/Taskly.Api/Taskly.Api.csproj", "src/Taskly.Api/"]
+COPY ["src/Taskly.Application/Taskly.Application.csproj", "src/Taskly.Application/"]
+COPY ["src/Taskly.Infrastructure/Taskly.Infrastructure.csproj", "src/Taskly.Infrastructure/"]
+COPY ["src/Taskly.Domain/Taskly.Domain.csproj", "src/Taskly.Domain/"]
+
+RUN dotnet restore "src/Taskly.Api/Taskly.Api.csproj"
+
+# Copy and build
+COPY . .
+WORKDIR "/src/src/Taskly.Api"
+RUN dotnet build "Taskly.Api.csproj" -c Release -o /app/build
+
+# Publish the application
+FROM build AS publish
+RUN dotnet publish "Taskly.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Use the official .NET 9 runtime image for running the application
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+
+COPY --from=publish /app/publish .
+
+ENTRYPOINT ["dotnet", "Taskly.Api.dll"]

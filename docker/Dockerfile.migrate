@@ -1,0 +1,18 @@
+# Use the official .NET 9 SDK image for running migrations
+FROM mcr.microsoft.com/dotnet/sdk:9.0
+WORKDIR /src
+
+# Install EF Core tools
+RUN dotnet tool install --global dotnet-ef
+ENV PATH="$PATH:/root/.dotnet/tools"
+
+# Copy source code
+COPY . .
+
+# Restore dependencies
+RUN dotnet restore
+
+WORKDIR /src/src/Taskly.Api
+
+# Run migrations
+CMD ["dotnet", "ef", "database", "update", "--project", "../Taskly.Infrastructure", "--startup-project", "."]

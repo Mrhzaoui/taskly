@@ -1,0 +1,17 @@
+services:
+  # Test runner service
+  taskly-tests:
+    build:
+      context: ./Taskly-Api
+      dockerfile: ../docker/Dockerfile.test
+    container_name: taskly-tests
+    volumes:
+      - ./Taskly-Api:/src
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Testing
+    networks:
+      - taskly-network
+
+networks:
+  taskly-network:
+    driver: bridge
